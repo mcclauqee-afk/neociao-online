@@ -1,0 +1,18 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$roomCode": {
+        "public": {
+          ".read": "auth != null",
+          ".write": "auth != null"
+        },
+        "secret": {
+          ".read": "auth != null && data.child('ownerUid').val() === auth.uid",
+          ".write": "auth != null && newData.child('ownerUid').val() === auth.uid"
+        }
+      }
+    }
+  }
+}
